@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<head>
+  <title>Haa ni biskut pulak</title>
+  <style>
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url("background.jpeg")
+  }
+  header {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+  }
+  nav {
+    background-color: black;
+    padding: 10px;
+    text-align: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 18px;
+  }
+  nav a:hover {
+    background-color: #555;
+  }
+  main {
+    padding: 20px;
+  }
+  h2, h3 {
+    color: #333;
+  }
+  #ingredient-list {
+    list-style: none;
+    padding: 0;
+  }
+  #ingredient-list li {
+    margin: 0.5em 0;
+  }
+  .error {
+    color: red;
+    font-weight: bold;
+  }
+
+  
+  .recipe-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; 
+    gap: 20px; 
+    margin-top: 20px;
+    max-width: 1200px; 
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ingredients, .steps {
+    flex: 1;
+    padding: 20px;
+    background-color: #f9f9f9; 
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .steps {
+    text-align: left;
+  }
+</style>
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cookies Recipe</h1>
+  </header>
+  <nav>
+    <a href="index.html">Back To Homepage</a>
+    <a href="recipes.html">Back To Recipe</a>
+  </nav>
+  <main>
+    <h2>Biscoff Cookies Recipe </h2>
+    <form id="recipe-form">
+      <label for="servings">Enter Desired Servings:</label>
+      <input type="number" id="servings" min="1" value="1" required>
+      <button type="button" id="calculate">Calculate</button>
+      <p id="error" class="error"></p>
+    </form>
+    <!-- Recipe Container -->
+    <div class="recipe-container">
+      <!-- Ingredients Section -->
+      <section class="ingredients">
+        <h3>Ingredients:</h3>
+        <ul id="ingredient-list">
+          <li data-amount="2">2 cups of flour</li>
+          <li data-amount="1">1 cup of sugar</li>
+          <li data-amount="0.5">0.5 cups of butter</li>
+          <li data-amount="1">1 cup of biscoff crumb</li>
+        </ul>
+      </section>
+      <!-- Steps Section -->
+      <section class="steps">
+        <h3>Steps to Cook:</h3>
+        <ol>
+          <li>Preheat the oven to 350°F (175°C).</li>
+          <li>Mix the flour, sugar,butter and biscoff in a large bowl.</li>
+          <li>Shape the dough into small cookie-sized portions.</li>
+          <li>Place the cookies on a baking sheet lined with parchment paper.</li>
+          <li>Bake for 10-12 minutes until golden brown.</li>
+          <li>Let the cookies cool before serving.</li>
+        </ol>
+      </section>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center;">
+      <img src="gambarcook1.jpeg" style="width: 300px; height: 250px; margin: 10px;">
+      <img src="gambarcook2.jpg" style="width: 300px; height: 250px; margin: 10px;">
+      <img src="gambarcook3.jpg" style="width: 300px; height: 250px; margin: 10px;">
+  </div>
+  </main>
+  <br>
+  <footer>
+    <p>&copy; 2025 Danish Recipe Website</p>
+  </footer>
+  <script>
+    // JavaScript
+    document.getElementById("calculate").addEventListener("click", function () {
+      const servingsInput = document.getElementById("servings");
+      const servings = parseFloat(servingsInput.value);
+      const errorElement = document.getElementById("error");
+
+      // Clear error message
+      errorElement.textContent = "";
+
+      // Validate user input
+      if (isNaN(servings) || servings <= 0) {
+        errorElement.textContent = "Please enter a valid number greater than 0.";
+        return;
+      }
+
+      // Adjust ingredients
+      const ingredients = document.querySelectorAll("#ingredient-list li");
+      ingredients.forEach((ingredient) => {
+        const defaultAmount = parseFloat(ingredient.getAttribute("data-amount"));
+        const newAmount = (defaultAmount * servings).toFixed(2);
+        ingredient.textContent = `${newAmount} ${ingredient.textContent.split(" ").slice(1).join(" ")}`;
+      });
+    });
+  </script>
+</body>
+</html>
